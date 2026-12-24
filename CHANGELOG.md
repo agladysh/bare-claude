@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- `permissionMode: 'bypassPermissions'` no longer comes with
+  `disableBypassPermissionsMode: 'disable'` in the run's settings, which contradicted it. Every
+  other mode still writes it, and `extraSettings.permissions` can still set it.
+
 ## [v0.16.0] - 2026-11-27
 
 ### Changed

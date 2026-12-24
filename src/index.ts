@@ -1095,9 +1095,11 @@ export function buildSettings(config: LaunchConfig): JsonObject {
   // Both of these live under `permissions`, and disableBypassPermissionsMode
   // is the string 'disable', not a boolean. At the settings root they are
   // unknown keys, which Claude Code drops without a word.
+  // A run that asks for bypass must not also be told that bypass is disabled;
+  // extraSettings can still say so.
   settings.permissions = {
     defaultMode: config.permissionMode,
-    disableBypassPermissionsMode: 'disable',
+    ...(config.permissionMode === 'bypassPermissions' ? {} : { disableBypassPermissionsMode: 'disable' }),
   };
 
   if (config.noInstructionFiles) {

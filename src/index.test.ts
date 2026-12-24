@@ -649,6 +649,19 @@ describe('buildEnv', () => {
 });
 
 describe('buildSettings', () => {
+  test('leaves bypass enabled only for a run that asks for it', () => {
+    for (const permissionMode of [ 'auto', 'plan', 'dontAsk', 'acceptEdits' ] as const) {
+      expect(buildSettings(LaunchConfig({ permissionMode, callToAction: 'x' })).permissions)
+        .toEqual({ defaultMode: permissionMode, disableBypassPermissionsMode: 'disable' });
+    }
+    expect(buildSettings(LaunchConfig({ permissionMode: 'bypassPermissions', callToAction: 'x' })).permissions)
+      .toEqual({ defaultMode: 'bypassPermissions' });
+    expect(buildSettings(LaunchConfig({
+      permissionMode: 'bypassPermissions', callToAction: 'x',
+      extraSettings: { permissions: { disableBypassPermissionsMode: 'disable' } },
+    })).permissions).toEqual({ defaultMode: 'bypassPermissions', disableBypassPermissionsMode: 'disable' });
+  });
+
   test('builds the default settings document', () => {
     expect(buildSettings(cfg())).toEqual({
       $schema: 'https://json.schemastore.org/claude-code-settings.json',
