@@ -43,8 +43,6 @@ file — lags. When they disagree, the code wins and the doc gets fixed in the s
 - `src/events.ts` + `src/display.ts` — source of truth for the event vocabulary.
 - `bare-claude.yaml` — the elaborate preset example the README points at; keep it presentable.
 - `CHANGELOG.md` — Keep a Changelog shape, one section per released version.
-- `doc/sessions/` — what past sessions measured, decided, and got wrong. Read the most recent one
-  before starting anything substantial; it is the cheapest context you will get.
 
 ## Runtime and commands
 
@@ -126,8 +124,8 @@ Verified against `claude` 2.1.220 on macOS. Re-verify, with a dated note, when t
   macOS host: spawned in `/tmp/x` (an alias of `/private/tmp/x`), a fresh run wrote under
   `-private-tmp-x` and recorded `/private/tmp/x` as its cwd. A resumed run is found by its id and
   hides this. Anything keyed on a cwd must go through `physicalCwd()`.
-- Setting sources gate the whole project scope, 2026-11-27, claude 2.1.332, macOS, one fixture
-  (`doc/sessions/2026-11-27-root-profile.md`). Under `--setting-sources user`, with every `no*`
+- Setting sources gate the whole project scope, 2026-11-27, claude 2.1.332, macOS, one fixture.
+  Under `--setting-sources user`, with every `no*`
   switch false, none of these reached the run: the cwd's CLAUDE.md, `.claude/settings.json`,
   skills, subagents, hooks and `.mcp.json`. Its deny rules did not deny: the denied script ran
   and the denied file was read, both on a classifier accept. With `user,project,local` all of it
@@ -177,37 +175,6 @@ Verified against `claude` 2.1.220 on macOS. Re-verify, with a dated note, when t
   device/inode as its file. The caller then closed it. The discriminating test is in
   `src/custody.test.ts`; this is not a claim about other Bun versions or platforms.
 
-## Session reports
-
-A substantial session ends by writing `doc/sessions/YYYY-MM-DD-slug.md`. Substantial means: you
-measured something about Claude Code, you made a design decision someone could reasonably reverse,
-or you ran subagents. A bug fix with a changelog entry is not substantial.
-
-The report exists because this project's hard-won knowledge is *measurements against a moving
-target*. Re-deriving "does `--allowedTools ''` actually restrict anything" costs real tokens and a
-real risk of getting it wrong. Record what you measured, **and the probe you used**, so the next
-agent can re-run it against a newer Claude Code instead of trusting a stale claim.
-
-Write down, in whatever order serves:
-
-- What you measured, how, and on which Claude Code version. The probe matters as much as the result.
-- Decisions and the reason, especially where you rejected the obvious option.
-- Root causes worth remembering — not a changelog, which `CHANGELOG.md` already is.
-- **Where a review, a subagent, or a previous report was wrong.** This is the highest-value
-  section and the one you will be most tempted to omit.
-- What is still open, and what nothing verifies.
-
-Keep it factual and dense. This is a record, not an essay: no narrative arc, no lessons-learned
-section, no restating what the code already says. If a normative fact emerges, its home is the
-measured-facts section above — the report says how it was established, `CLAUDE.md` says what holds.
-
-Do not grow this practice into a process. No templates beyond this list, no index file, no
-per-session directories, no reports about reports.
-
-`doc/sessions/` is excluded from the published package (`files` in `package.json`) — these are
-records for whoever works on this repository, not documentation for its consumers. Keep it that
-way as the directory grows.
-
 ## Git
 
 - Never `git add -A`, `git add .`, or any bulk staging command. Stage deliberately.
@@ -217,4 +184,3 @@ way as the directory grows.
 - One logical change per commit — describable in one sentence without "and".
 - Typecheck and tests pass before every commit.
 - Releases: changelog entry, `chore: vX.Y.Z` commit, tag `vX.Y.Z`.
-

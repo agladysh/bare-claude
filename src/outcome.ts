@@ -9,7 +9,7 @@
  *
  * Every figure says which scope it belongs to, because the same field names
  * cover three. Observed 2026-10-16 in retained records written by Claude Code
- * 2.1.292 (doc/sessions/2026-10-16-run-outcome-reading.md):
+ * 2.1.292:
  *
  * - The last entry of `usage.iterations` is read as the last API call of the
  *   process, and its input plus cache counts as the prompt that call sent.

@@ -60,7 +60,6 @@
     "doc",
     "src",
     "!src/**/*.test.ts",
-    "!doc/sessions",
     "CHANGELOG.md"
   ],
   "scripts": {

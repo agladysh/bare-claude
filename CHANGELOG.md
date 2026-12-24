@@ -51,8 +51,7 @@
   - the project's CLAUDE.md, skill, subagent, hooks and MCP server;
   - its effort, `low`.
 
-  It refused both of the project's deny rules, edited, tested and committed. The method is in
-  `doc/sessions/2026-11-27-root-profile.md`.
+  It refused both of the project's deny rules, edited, tested and committed.
 
 ### Fixed
 
