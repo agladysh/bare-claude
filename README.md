@@ -137,10 +137,10 @@ The Anthropic API key use and alternate model provider use should be okay.
 
 ## Installation
 
-Releases are cut as Git tags. To install this release, 0.14.0, from its tag:
+Releases are cut as Git tags. To install this release, 0.16.1, from its tag:
 
 ```bash
-bun add github:agladysh/bare-claude#v0.14.0
+bun add github:agladysh/bare-claude#v0.16.1
 ```
 
 A tag is a name. A consumer that depends on what it installed should record the commit that name
